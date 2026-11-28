@@ -125,7 +125,7 @@ ${JSON.stringify(evidence)}
 export function describeError(e: unknown): string {
   if (e instanceof Anthropic.AuthenticationError) return "The AI service rejected the credentials.";
   if (e instanceof Anthropic.RateLimitError) return "The AI service is rate limited or the free credit is used up. Try again later.";
-  if (e instanceof Anthropic.PermissionDeniedError) return "The AI service denied the request (credit or permission).";
+  if (e instanceof Anthropic.PermissionDeniedError) return `The AI service denied the request (credit or permission): ${e.message}`;
   if (e instanceof Anthropic.APIError) return `AI service error (${e.status ?? "network"}): ${e.message}`;
   return e instanceof Error ? e.message : String(e);
 }
