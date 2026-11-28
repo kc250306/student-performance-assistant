@@ -19,8 +19,8 @@ export default async function Home() {
   const all = analyzeAll(ds);
   const c = classSummary(all);
   // Two students with similar overall scores but different weak subjects (the brief's Student A / Student B example).
-  const pairs = all.flatMap((a) => all.filter((b) => b.student.id > a.student.id && Math.abs(a.overall - b.overall) < 3 && a.weakest.subject !== b.weakest.subject && a.strongest.subject === b.weakest.subject).map((b) => [a, b] as const));
-  const pair = pairs[0];
+  const pairs = all.flatMap((a) => all.filter((b) => b.student.id > a.student.id && Math.abs(a.overall - b.overall) < 4 && a.weakest.subject !== b.weakest.subject && a.weakest.average < 50 && b.weakest.average < 50).map((b) => [a, b] as const));
+  const pair = pairs.sort((x, y) => (Math.abs(x[0].overall - x[1].overall) - Math.abs(y[0].overall - y[1].overall)))[0];
   return (
     <>
       <div className="page-head">
