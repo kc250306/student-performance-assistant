@@ -57,7 +57,7 @@ export default function AIPanel({ studentId, initial, initialReviews, aiEnabled 
         </label>
         <label className="field">Engine
           <select value={engine} onChange={(e) => setEngine(e.target.value as "auto" | "rules")}>
-            <option value="auto">Claude AI{aiEnabled ? "" : " (key not set)"}</option>
+            <option value="auto">Claude AI{aiEnabled ? "" : " (not configured)"}</option>
             <option value="rules">Rule-based baseline</option>
           </select>
         </label>

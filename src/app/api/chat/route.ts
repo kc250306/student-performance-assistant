@@ -11,7 +11,7 @@ export async function POST(req: Request) {
   if (!analysis) return new Response("Student not found.", { status: 404 });
   if (!claudeConfigured()) {
     return new Response(
-      `The AI chat needs an Anthropic API key (ANTHROPIC_API_KEY) on the server. Meanwhile, here is the computed summary: ${analysis.keyObservation} ${analysis.progressSummary}`,
+      `The AI chat is not configured on this server. Meanwhile, here is the computed summary: ${analysis.keyObservation} ${analysis.progressSummary}`,
     );
   }
   const messages = (Array.isArray(b.messages) ? b.messages : [])
@@ -24,7 +24,7 @@ export async function POST(req: Request) {
   const stream = new ReadableStream({
     async start(controller) {
       try {
-        const s = chatStream(buildEvidence(analysis), messages);
+        const s = await chatStream(buildEvidence(analysis), messages);
         for await (const event of s) {
           if (event.type === "content_block_delta" && event.delta.type === "text_delta") controller.enqueue(encoder.encode(event.delta.text));
         }

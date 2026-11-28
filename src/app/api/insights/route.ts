@@ -35,7 +35,7 @@ export async function POST(req: Request) {
       warning = `AI unavailable, used the rule-based engine instead. ${describeError(e)}`;
     }
   } else if (engine === "auto") {
-    warning = "ANTHROPIC_API_KEY is not set, so the rule-based engine was used.";
+    warning = "AI is not configured (no AI Gateway or Anthropic credentials), so the rule-based engine was used.";
   }
   payload ??= rulesInsights(analysis, hours);
 

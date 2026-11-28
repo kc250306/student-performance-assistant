@@ -2,7 +2,7 @@
 
 An AI-enabled learning assistant that turns a student's marks, attendance and topic scores into an explained, personalised plan: which subjects are strong, which topics need work, why the student is struggling, what to study next, and whether it is working. Built for the Onfees "AI-Enabled Student Performance" assignment.
 
-**Stack:** Next.js 15 (React + TypeScript) for frontend and API · Supabase (Postgres) · Recharts · Claude API (`claude-opus-5-5`) · Vercel.
+**Stack:** Next.js 15 (React + TypeScript) for frontend and API · Supabase (Postgres) · Recharts · Claude API (Claude Sonnet 5.5 at medium effort, called through Vercel AI Gateway) · Vercel.
 
 ## What it does
 
@@ -22,7 +22,7 @@ An AI-enabled learning assistant that turns a student's marks, attendance and to
 1. **Deterministic analysis** (`src/lib/analysis.ts`, no AI). Exam score = 70% internal % + 30% assignment %. Trends use a least-squares slope across exams (±2.5 points per exam = improving or declining). Weak topic = average or latest below 50%. Risk flags (low overall, critical subject, low attendance, decline, low practice, pending topics) each store the numbers behind them.
 2. **Evidence packet** (`src/lib/ai/evidence.ts`). Only those computed facts plus class averages are sent to Claude. The synthetic profile label used to generate the sample data is never sent.
 3. **Structured output** (`src/lib/ai/claude.ts`, `schema.ts`). Claude must return a fixed Zod schema: learning gaps, prioritised recommendations, weekly plan, progress verdict, data caveats. Every gap and recommendation includes an `evidence` list quoting numbers from the packet. Grounding rules forbid invented marks, topics or URLs.
-4. **Fallback** (`src/lib/ai/rules.ts`). Without an API key, or if the call fails, a rule-based engine fills the same schema. The engine can also be picked manually to compare with Claude.
+4. **Fallback** (`src/lib/ai/rules.ts`). If the AI is not configured, the gateway errors, or its free credit runs out, a rule-based engine fills the same schema. The engine can also be picked manually to compare with Claude.
 5. **Human review.** Every result starts as pending; faculty approve, approve with edits, or reject it.
 
 Full write-up: the `/methodology` page in the app.
@@ -47,7 +47,10 @@ Without any environment variables the app uses the bundled dataset and the rule-
 
 | Variable | Purpose |
 | --- | --- |
-| `ANTHROPIC_API_KEY` | Enables Claude for recommendations, chat and quizzes |
+| `AI_MODEL` | Model ID, default `anthropic/claude-sonnet-5.5` (AI Gateway naming) |
+| `AI_EFFORT` | Claude effort level, default `medium` |
+| `AI_GATEWAY_API_KEY` | Only needed outside Vercel; on Vercel the project's OIDC token authenticates to AI Gateway automatically |
+| `ANTHROPIC_API_KEY` | Optional: call the Anthropic API directly instead of the gateway (then use `claude-sonnet-5-5` as `AI_MODEL`) |
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server-only key used by API routes (never sent to the browser) |
 

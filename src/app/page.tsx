@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getDataset } from "@/lib/data";
 import { analyzeAll, classSummary } from "@/lib/analysis";
-import { claudeConfigured } from "@/lib/ai/claude";
+import { claudeConfigured, MODEL } from "@/lib/ai/claude";
 import { Kpi } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
@@ -68,8 +68,8 @@ export default async function Home() {
         <div className="card">
           <h2>System status</h2>
           <p>Data source: <span className={`badge ${ds.source === "supabase" ? "b-good" : "b-neutral"}`}>{ds.source === "supabase" ? "Supabase" : "Bundled sample dataset"}</span></p>
-          <p>AI engine: <span className={`badge ${claudeConfigured() ? "b-good" : "b-neutral"}`}>{claudeConfigured() ? "Claude API connected" : "Rule-based (no API key)"}</span></p>
-          <p className="small muted">Both work out of the box. Add Supabase and Anthropic keys as environment variables to switch on the full stack.</p>
+          <p>AI engine: <span className={`badge ${claudeConfigured() ? "b-good" : "b-neutral"}`}>{claudeConfigured() ? `Claude (${MODEL})` : "Rule-based (AI not configured)"}</span></p>
+          <p className="small muted">Both work out of the box. Claude is called through Vercel AI Gateway; if it is unavailable the rule-based engine takes over automatically.</p>
         </div>
         <div className="card">
           <h2>Built with</h2>
