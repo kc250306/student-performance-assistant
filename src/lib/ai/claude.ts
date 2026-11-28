@@ -10,6 +10,7 @@ import { InsightsSchema, QuizSchema, type Insights, type Quiz } from "./schema";
  * 1. Vercel AI Gateway (default on Vercel): authenticated with the project's OIDC token or AI_GATEWAY_API_KEY,
  *    billed against the team's AI Gateway credit. Model IDs are prefixed, e.g. "anthropic/claude-sonnet-5.5".
  * 2. Anthropic API directly, when ANTHROPIC_API_KEY is set.
+ * It is off unless AI_ENABLED=1 or ANTHROPIC_API_KEY is set; otherwise the rule-based engine (rules.ts) is used.
  * The model and effort live in AI_MODEL / AI_EFFORT so they can be changed without code edits.
  */
 const GATEWAY_URL = "https://ai-gateway.vercel.sh";
@@ -18,9 +19,10 @@ export const MODEL = process.env.AI_MODEL || (direct() ? "claude-sonnet-5-5" : "
 type Effort = "low" | "medium" | "high" | "xhigh" | "max";
 const EFFORT = (["low", "medium", "high", "xhigh", "max"].includes(process.env.AI_EFFORT ?? "") ? process.env.AI_EFFORT : "medium") as Effort;
 
+/** The AI layer is opt-in: the rule-based engine is the default. Set AI_ENABLED=1 (gateway) or ANTHROPIC_API_KEY to turn Claude on. */
 export function claudeConfigured() {
   if (process.env.AI_DISABLED === "1") return false;
-  return direct() || Boolean(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN || process.env.VERCEL);
+  return direct() || process.env.AI_ENABLED === "1";
 }
 
 async function getClient(): Promise<Anthropic> {

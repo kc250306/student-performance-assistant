@@ -2,7 +2,7 @@
 
 An AI-enabled learning assistant that turns a student's marks, attendance and topic scores into an explained, personalised plan: which subjects are strong, which topics need work, why the student is struggling, what to study next, and whether it is working. Built for the Onfees "AI-Enabled Student Performance" assignment.
 
-**Stack:** Next.js 15 (React + TypeScript) for frontend and API · Supabase (Postgres) · Recharts · Claude API (Claude Sonnet 5.5 at medium effort, called through Vercel AI Gateway) · Vercel.
+**Stack:** Next.js 15 (React + TypeScript) for frontend and API · Supabase (Postgres) · Recharts · rule-based recommendation engine (optional Claude layer, off by default) · Vercel.
 
 ## What it does
 
@@ -47,6 +47,7 @@ Without any environment variables the app uses the bundled dataset and the rule-
 
 | Variable | Purpose |
 | --- | --- |
+| `AI_ENABLED` | Set to `1` to turn on the optional Claude layer through Vercel AI Gateway (needs a card on the Vercel team for its free credit). Off by default: the live app uses the rule-based engine |
 | `AI_MODEL` | Model ID, default `anthropic/claude-sonnet-5.5` (AI Gateway naming) |
 | `AI_EFFORT` | Claude effort level, default `medium` |
 | `AI_GATEWAY_API_KEY` | Only needed outside Vercel; on Vercel the project's OIDC token authenticates to AI Gateway automatically |

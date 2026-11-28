@@ -1,12 +1,13 @@
 import type { Level, Severity, Trend } from "@/lib/analysis";
 
 export const SUBJECT_COLORS: Record<string, string> = {
-  Mathematics: "#4c6ef5",
-  Physics: "#12b886",
-  Chemistry: "#f59f00",
-  "Computer Science": "#be4bdb",
+  Mathematics: "var(--series-1)",
+  Physics: "var(--series-2)",
+  Chemistry: "var(--series-3)",
+  "Computer Science": "var(--series-4)",
 };
-export const colorFor = (subject: string, i = 0) => SUBJECT_COLORS[subject] ?? ["#4c6ef5", "#12b886", "#f59f00", "#be4bdb", "#fa5252"][i % 5];
+const FALLBACK = ["var(--series-1)", "var(--series-2)", "var(--series-3)", "var(--series-4)"];
+export const colorFor = (subject: string, i = 0) => SUBJECT_COLORS[subject] ?? FALLBACK[i % FALLBACK.length];
 
 export function LevelBadge({ level }: { level: Level }) {
   const cls = level === "Strong" ? "b-good" : level === "Good" ? "b-info" : level === "Needs attention" ? "b-warn" : "b-bad";

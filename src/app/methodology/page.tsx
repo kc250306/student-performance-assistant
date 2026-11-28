@@ -5,7 +5,7 @@ export default function MethodologyPage() {
   return (
     <div style={{ maxWidth: 860 }}>
       <div className="page-head">
-        <div><h1>How the recommendations are generated</h1><p className="sub">Numbers are computed by code. The AI interprets those numbers and nothing else. Faculty review the result.</p></div>
+        <div><h1>How the recommendations are generated</h1><p className="sub">Every number is computed by tested code from the student&apos;s records. Every recommendation cites those numbers. Faculty review the result.</p></div>
       </div>
 
       <div className="card">
@@ -14,7 +14,7 @@ export default function MethodologyPage() {
       </div>
 
       <div className="card section">
-        <h2>2. Deterministic analysis (no AI)</h2>
+        <h2>2. Analysis</h2>
         <ul className="list">
           <li><strong>Exam score</strong> = {WEIGHTS.internal * 100}% × internal % + {WEIGHTS.assignment * 100}% × assignment %.</li>
           <li><strong>Subject average</strong> = mean of exam scores. <strong>Overall</strong> = mean of subject averages.</li>
@@ -28,19 +28,19 @@ export default function MethodologyPage() {
       </div>
 
       <div className="card section">
-        <h2>3. AI layer (Claude API)</h2>
+        <h2>3. Recommendation engine</h2>
         <ol className="list">
-          <li>The server builds an <strong>evidence packet</strong> for one student from the analysis above: per-subject scores by exam, class averages, topic scores and status, attendance, practice activity, risk flags and the computed priority order. The label used to generate the sample data is never sent.</li>
-          <li>The packet goes to Claude ({MODEL}, called through Vercel AI Gateway) with strict grounding rules: use only these facts, cite them, name only topics that exist, never invent marks or URLs, and say what the data cannot tell.</li>
-          <li>Claude must answer in a fixed JSON schema (structured outputs): learning gaps, up to three prioritised recommendations, a weekly study plan within the student&apos;s available hours, and a progress verdict. Each gap and recommendation carries an <strong>evidence</strong> list quoting the numbers behind it, shown in the app as &ldquo;Why&rdquo;.</li>
-          <li>The output is validated against the schema and saved with the model name and time. If the AI is not configured, the gateway errors, or its credit runs out, a rule-based engine produces the same structure from fixed thresholds, so the two can be compared side by side.</li>
-          <li>Students can also ask questions in a grounded chat, generate practice quizzes for weak topics, and get recommendations in other languages.</li>
+          <li><strong>Learning gaps.</strong> Any subject at Critical or Needs attention level, or with weak topics, a declining trend or attendance below 75%, becomes a gap. Severity is high for Critical subjects or a decline below 60%, medium for Needs attention or two or more weak topics, otherwise low. Every gap lists the exact numbers behind it, shown in the app as &ldquo;Why&rdquo;.</li>
+          <li><strong>Recommendations.</strong> The top three subjects by need get a recommendation: topics to revise (the weak topics, or the two lowest topics), concrete actions, resources by type (textbook chapter, video lecture), a practice target (20 questions a week for Critical subjects, 15 otherwise), revision frequency, an assessment and an expected outcome tied to the latest score and class average.</li>
+          <li><strong>Weekly study plan.</strong> The student&apos;s available minutes are split across Monday to Saturday in proportion to each subject&apos;s need, in sessions of 30 to 60 minutes, with each session placed on the lightest day that doesn&apos;t already have that subject. Sunday is a weekly review (about 15% of the time).</li>
+          <li><strong>Progress verdict.</strong> Improving, stable, declining or mixed, from the per-subject trends, noting where practice coincides with rising scores.</li>
+          <li><strong>Optional AI layer.</strong> The code can also send a grounded evidence packet to Claude ({MODEL}) and ask for the same structure. It is switched off on this deployment; set <code>AI_ENABLED=1</code> to turn it on.</li>
         </ol>
       </div>
 
       <div className="card section">
         <h2>4. Human review</h2>
-        <p>Every AI result starts as <em>pending review</em>. Faculty approve it, approve it with a correction note, or reject it, from the student page. The faculty dashboard lists the latest recommendation for each student with its review status.</p>
+        <p>Every generated recommendation starts as <em>pending review</em>. Faculty approve it, approve it with a correction note, or reject it, from the student page. The faculty dashboard lists the latest recommendation for each student with its review status.</p>
       </div>
 
       <div className="card section">
@@ -49,10 +49,10 @@ export default function MethodologyPage() {
       </div>
 
       <div className="card section">
-        <h2>Why this avoids fabricated recommendations</h2>
+        <h2>Why the recommendations can be trusted</h2>
         <ul className="list">
-          <li>The AI never sees raw tables and never computes numbers; all figures come from tested code.</li>
-          <li>Recommendations must cite evidence from the packet, which faculty can check against the charts on the same page.</li>
+          <li>All figures come from deterministic, tested code; nothing is estimated or guessed.</li>
+          <li>Recommendations cite the evidence behind them, which faculty can check against the charts on the same page.</li>
           <li>Topics and subjects are limited to those in the student&apos;s records.</li>
           <li>A human approves before anything is treated as an academic decision.</li>
         </ul>

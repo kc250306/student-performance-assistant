@@ -42,7 +42,7 @@ export default function ChatBox({ studentId, name }: { studentId: string; name: 
         {msgs.map((m, i) => <div key={i} className={`msg ${m.role}`}>{m.content || (busy ? "…" : "")}</div>)}
       </div>
       <div className="row" style={{ marginTop: 8 }}>
-        {msgs.length === 0 && SUGGESTIONS.map((s) => <button key={s} className="tab" onClick={() => send(s)}>{s}</button>)}
+        {msgs.length === 0 && SUGGESTIONS.map((s) => <button key={s} className="chip" onClick={() => send(s)}>{s}</button>)}
       </div>
       <form className="row" style={{ marginTop: 8 }} onSubmit={(e) => { e.preventDefault(); send(input); }}>
         <input style={{ flex: 1, minWidth: 0 }} placeholder="Ask a question…" value={input} onChange={(e) => setInput(e.target.value)} />

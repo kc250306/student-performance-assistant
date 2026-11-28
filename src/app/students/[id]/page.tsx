@@ -23,19 +23,19 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
   const trendData = exams.map((exam, i) => ({ exam, ...Object.fromEntries(a.subjects.map((s) => [s.subject, s.exams[i]?.score ?? 0])) }));
   const attendanceData = exams.map((exam, i) => ({ exam, ...Object.fromEntries(a.subjects.map((s) => [s.subject, s.exams[i]?.attendance ?? 0])) }));
   const idx = ds.students.findIndex((s) => s.id === id);
+  const aiOn = claudeConfigured();
   const prev = ds.students[idx - 1]?.id, next = ds.students[idx + 1]?.id;
 
   return (
     <>
       <div className="page-head">
         <div>
-          <p className="small muted"><Link href="/students">Students</Link> / {a.student.id}</p>
+          <div className="eyebrow"><Link href="/students" style={{ color: "inherit" }}>Students</Link> / {a.student.id}</div>
           <h1>{a.student.name}</h1>
           <p className="sub">{a.student.course} · Semester {a.student.semester}</p>
+          <div className="row" style={{ gap: 6, marginTop: 10 }}><RiskBadge level={a.risk.level} /><TrendBadge trend={a.overallTrend} slope={a.overallSlope} /></div>
         </div>
         <div className="row">
-          <RiskBadge level={a.risk.level} />
-          <TrendBadge trend={a.overallTrend} slope={a.overallSlope} />
           {prev ? <Link className="btn" href={`/students/${prev}`}>← Prev</Link> : null}
           {next ? <Link className="btn" href={`/students/${next}`}>Next →</Link> : null}
         </div>
@@ -48,7 +48,7 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
         <Kpi label="Attendance / topics done" value={`${a.attendanceAverage}%`} hint={`${a.topicsCompleted} of ${a.topicsTotal} topics completed`} />
       </div>
 
-      <div className="callout section" style={{ marginTop: 16 }}><strong>Key observation:</strong> {a.keyObservation}</div>
+      <div className="callout section"><strong>Key observation.</strong> {a.keyObservation}</div>
 
       <div className="grid g2 section">
         <div className="card">
@@ -63,15 +63,15 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
       </div>
 
       <div className="card section">
-        <div className="card-head"><h2>Subject details</h2><span className="small muted">Score = 70% internal exam + 30% assignment</span></div>
+        <div className="card-head"><h2>Subject details</h2><span className="small muted">Score = 70% internal + 30% assignment</span></div>
         <div className="table-wrap">
           <table>
             <thead><tr><th>Subject</th><th>Average</th><th className="num">Class avg</th><th className="num">Latest</th><th className="num">Change</th><th>Trend</th><th className="num">Attendance</th><th className="num">Practice</th><th>Assessment</th></tr></thead>
             <tbody>
               {a.subjects.map((s, i) => (
                 <tr key={s.subject}>
-                  <td><strong>{s.subject}</strong></td>
-                  <td style={{ minWidth: 140 }}><div className="row" style={{ gap: 8, alignItems: "center", flexWrap: "nowrap" }}><span style={{ width: 44 }}>{s.average}%</span><div style={{ flex: 1 }}><Bar value={s.average} color={colorFor(s.subject, i)} /></div></div></td>
+                  <td style={{ whiteSpace: "nowrap" }}><span className="dot" style={{ background: colorFor(s.subject, i) }} /><strong>{s.subject}</strong></td>
+                  <td style={{ minWidth: 140 }}><div className="row" style={{ gap: 8, alignItems: "center", flexWrap: "nowrap" }}><span className="num" style={{ width: 44 }}>{s.average}%</span><div style={{ flex: 1 }}><Bar value={s.average} color={colorFor(s.subject, i)} /></div></div></td>
                   <td className="num muted">{s.classAverage}%</td>
                   <td className="num">{s.latest}%</td>
                   <td className="num"><Delta value={s.change} /></td>
@@ -104,13 +104,13 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
       </div>
 
       <div className="card section">
-        <div className="card-head"><h2>Topic-level performance</h2><span className="small muted">Red = weak topic (below 50%)</span></div>
+        <div className="card-head"><h2>Topic-level performance</h2><span className="small muted"><span className="dot" style={{ background: "var(--crit)" }} />Weak topic, below 50%</span></div>
         <div className="grid g2">
           {a.subjects.map((s) => (
             <div key={s.subject}>
-              <h3>{s.subject}</h3>
+              <h3><span className="dot" style={{ background: colorFor(s.subject) }} />{s.subject}</h3>
               <TopicBarChart data={s.topics.map((t) => ({ topic: t.topic, average: t.average }))} />
-              <div className="table-wrap">
+              <div className="table-wrap plain-table">
                 <table>
                   <thead><tr><th>Topic</th><th className="num">First</th><th className="num">Latest</th><th className="num">Change</th><th>Status</th></tr></thead>
                   <tbody>
@@ -129,13 +129,13 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
       </div>
 
       <div className="section">
-        <AIPanel studentId={id} initial={insight} initialReviews={reviews} aiEnabled={claudeConfigured()} />
+        <AIPanel studentId={id} initial={insight} initialReviews={reviews} aiEnabled={aiOn} />
       </div>
 
-      <div className="grid g2 section">
+      {aiOn ? <div className="grid g2 section">
         <ChatBox studentId={id} name={a.student.name} />
         <QuizPanel studentId={id} subjects={a.subjects.map((s) => s.subject)} defaultSubject={a.priorities[0] ?? a.weakest.subject} />
-      </div>
+      </div> : null}
     </>
   );
 }

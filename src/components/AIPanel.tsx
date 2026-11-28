@@ -38,9 +38,9 @@ export default function AIPanel({ studentId, initial, initialReviews, aiEnabled 
   return (
     <div className="card">
       <div className="card-head">
-        <h2>AI learning gaps, recommendations and study plan</h2>
+        <h2>{aiEnabled ? "AI learning gaps, recommendations and study plan" : "Learning gaps, recommendations and study plan"}</h2>
         {insight ? (
-          <span className={`badge ${insight.source === "claude" ? "b-info" : "b-neutral"}`}>
+          <span className={`badge ${insight.source === "claude" ? "b-info" : "b-neutral"} plain`}>
             {insight.source === "claude" ? `Claude (${insight.model})` : "Rule-based engine"} · {new Date(insight.created_at).toLocaleString()}
           </span>
         ) : null}
@@ -50,7 +50,7 @@ export default function AIPanel({ studentId, initial, initialReviews, aiEnabled 
         <label className="field">Study time per week (hours)
           <input type="number" min={1} max={40} value={hours} onChange={(e) => setHours(Number(e.target.value))} style={{ width: 120 }} />
         </label>
-        <label className="field">Language
+        {aiEnabled ? <><label className="field">Language
           <select value={language} onChange={(e) => setLanguage(e.target.value)} disabled={engine === "rules"}>
             {LANGUAGES.map((l) => <option key={l}>{l}</option>)}
           </select>
@@ -60,7 +60,7 @@ export default function AIPanel({ studentId, initial, initialReviews, aiEnabled 
             <option value="auto">Claude AI{aiEnabled ? "" : " (not configured)"}</option>
             <option value="rules">Rule-based baseline</option>
           </select>
-        </label>
+        </label></> : null}
         <button className="btn btn-primary" onClick={generate} disabled={loading}>
           {loading ? <><span className="spinner" /> Analysing…</> : insight ? "Regenerate" : "Generate recommendations"}
         </button>
@@ -70,7 +70,7 @@ export default function AIPanel({ studentId, initial, initialReviews, aiEnabled 
       {error ? <div className="callout-warn" style={{ marginBottom: 12 }}>Error: {error}</div> : null}
 
       {!p ? (
-        <div className="note">No recommendations yet. Choose the student&apos;s weekly study time and click Generate. The AI only sees numbers computed from this student&apos;s records (shown on this page), never raw guesses.</div>
+        <div className="note">No recommendations yet. Choose the student&apos;s weekly study time and click Generate. Recommendations are built only from the numbers computed from this student&apos;s records, shown on this page.</div>
       ) : (
         <>
           <div className="callout" style={{ marginBottom: 12 }}>{p.summary}</div>
@@ -158,7 +158,7 @@ function ReviewBox({ studentId, insightId, existing, onSaved }: { studentId: str
   return (
     <div className="section note" style={{ marginTop: 16 }}>
       <strong style={{ color: "var(--text)" }}>Faculty review</strong>
-      <p className="small">AI recommendations are suggestions until a faculty member reviews them.</p>
+      <p className="small">Recommendations are suggestions until a faculty member reviews them.</p>
       {existing ? (
         <p>
           Status: <span className={`badge ${existing.status === "approved" ? "b-good" : existing.status === "rejected" ? "b-bad" : "b-warn"}`}>{existing.status}</span>

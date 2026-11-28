@@ -37,7 +37,7 @@ export default async function FacultyPage() {
   return (
     <>
       <div className="page-head">
-        <div><h1>Faculty dashboard</h1><p className="sub">Class performance, students who need attention, and AI recommendations awaiting review.</p></div>
+        <div><h1>Faculty dashboard</h1><p className="sub">Class performance, students who need attention, and recommendations awaiting review.</p></div>
       </div>
 
       <div className="grid g4">
@@ -59,10 +59,10 @@ export default async function FacultyPage() {
         <div className="card">
           <h2>Performance distribution</h2>
           <DistributionChart data={[
-            { name: "Strong", count: c.levelCounts.Strong, color: "#12b886" },
-            { name: "Good", count: c.levelCounts.Good, color: "#4c6ef5" },
-            { name: "Needs attention", count: c.levelCounts["Needs attention"], color: "#f59f00" },
-            { name: "Critical", count: c.levelCounts.Critical, color: "#fa5252" },
+            { name: "Strong", count: c.levelCounts.Strong, color: "var(--st-good)" },
+            { name: "Good", count: c.levelCounts.Good, color: "var(--series-1)" },
+            { name: "Needs attention", count: c.levelCounts["Needs attention"], color: "var(--st-warn)" },
+            { name: "Critical", count: c.levelCounts.Critical, color: "var(--st-crit)" },
           ]} />
         </div>
       </div>
@@ -92,9 +92,9 @@ export default async function FacultyPage() {
       </div>
 
       <div className="card section">
-        <div className="card-head"><h2>AI recommendation review queue</h2><span className="small muted">Faculty decide; AI only suggests.</span></div>
+        <div className="card-head"><h2>Recommendation review queue</h2><span className="small muted">The system suggests, faculty decide.</span></div>
         {latestPerStudent.length === 0 ? (
-          <div className="note">No AI recommendations generated yet. Open a student and click Generate recommendations, then review it here or on the student page.</div>
+          <div className="note">No recommendations generated yet. Open a student and click Generate recommendations, then review it here or on the student page.</div>
         ) : (
           <div className="table-wrap">
             <table>
