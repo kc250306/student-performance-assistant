@@ -24,12 +24,7 @@ export default function Nav() {
   return (
     <nav className="nav">
       <div className="nav-inner">
-        <Link href="/" className="brand">
-          <span className="brand-mark" aria-hidden>
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2 13V9M6 13V5M10 13V7M14 13V3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
-          </span>
-          <span className="brand-text">Student Performance</span>
-        </Link>
+        <Link href="/" className="brand">Student Performance</Link>
         <div className="nav-links">
           {LINKS.map(([href, label]) => (
             <Link key={href} href={href} className={path.startsWith(href) ? "active" : ""}>{label}</Link>

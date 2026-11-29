@@ -1,19 +1,21 @@
 import { THRESHOLDS, WEIGHTS } from "@/lib/analysis";
 import { MODEL } from "@/lib/ai/claude";
 
+export const metadata = { title: "Methodology" };
+
 export default function MethodologyPage() {
   return (
-    <div style={{ maxWidth: 860 }}>
-      <div className="page-head">
-        <div><h1>How the recommendations are generated</h1><p className="sub">Every number is computed by tested code from the student&apos;s records. Every recommendation cites those numbers. Faculty review the result.</p></div>
+    <div className="prose">
+      <div className="page-head" style={{ marginBottom: 8 }}>
+        <div><h1>How recommendations are made</h1><p className="sub">Every number is computed by tested code from the student&apos;s records. Every recommendation cites those numbers. Faculty review the result.</p></div>
       </div>
 
-      <div className="card">
+      <section>
         <h2>1. Data</h2>
         <p>Each student has, per subject and per internal exam: internal marks (out of 50), assignment marks (out of 20), attendance %, and a score for each topic. We also store topic completion (completed or pending) and practice activity (attempts and average practice score). Records are dated, so the full history is kept.</p>
-      </div>
+      </section>
 
-      <div className="card section">
+      <section>
         <h2>2. Analysis</h2>
         <ul className="list">
           <li><strong>Exam score</strong> = {WEIGHTS.internal * 100}% × internal % + {WEIGHTS.assignment * 100}% × assignment %.</li>
@@ -25,9 +27,9 @@ export default function MethodologyPage() {
           <li><strong>Risk level</strong>: high if any high flag or weighted score ≥ 9 (high = 3, medium = 2, low = 1), medium if ≥ 4, otherwise low.</li>
           <li><strong>Priority order</strong>: subjects ranked by need = (100 − average) + 3 × decline rate + 10 if attendance &lt; 75% + 4 per weak topic.</li>
         </ul>
-      </div>
+      </section>
 
-      <div className="card section">
+      <section>
         <h2>3. Recommendation engine</h2>
         <ol className="list">
           <li><strong>Learning gaps.</strong> Any subject at Critical or Needs attention level, or with weak topics, a declining trend or attendance below 75%, becomes a gap. Severity is high for Critical subjects or a decline below 60%, medium for Needs attention or two or more weak topics, otherwise low. Every gap lists the exact numbers behind it, shown in the app as &ldquo;Why&rdquo;.</li>
@@ -36,19 +38,19 @@ export default function MethodologyPage() {
           <li><strong>Progress verdict.</strong> Improving, stable, declining or mixed, from the per-subject trends, noting where practice coincides with rising scores.</li>
           <li><strong>Optional AI layer.</strong> The code can also send a grounded evidence packet to Claude ({MODEL}) and ask for the same structure. It is switched off on this deployment; set <code>AI_ENABLED=1</code> to turn it on.</li>
         </ol>
-      </div>
+      </section>
 
-      <div className="card section">
+      <section>
         <h2>4. Human review</h2>
         <p>Every generated recommendation starts as <em>pending review</em>. Faculty approve it, approve it with a correction note, or reject it, from the student page. The faculty dashboard lists the latest recommendation for each student with its review status.</p>
-      </div>
+      </section>
 
-      <div className="card section">
+      <section>
         <h2>5. Progress tracking</h2>
         <p>Each student page compares first, previous and latest exams for every subject and topic, shows attendance over time, and states whether the student is improving, stable or declining. When new exam records are imported, regenerating recommendations shows whether earlier advice is paying off (for example, a weak topic rising above {THRESHOLDS.weakTopic}%).</p>
-      </div>
+      </section>
 
-      <div className="card section">
+      <section>
         <h2>Why the recommendations can be trusted</h2>
         <ul className="list">
           <li>All figures come from deterministic, tested code; nothing is estimated or guessed.</li>
@@ -56,7 +58,7 @@ export default function MethodologyPage() {
           <li>Topics and subjects are limited to those in the student&apos;s records.</li>
           <li>A human approves before anything is treated as an academic decision.</li>
         </ul>
-      </div>
+      </section>
     </div>
   );
 }

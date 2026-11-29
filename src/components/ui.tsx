@@ -20,7 +20,7 @@ export function RiskBadge({ level }: { level: Severity }) {
 export function TrendBadge({ trend, slope }: { trend: Trend | "mixed"; slope?: number }) {
   const cls = trend === "improving" ? "b-good" : trend === "declining" ? "b-bad" : trend === "mixed" ? "b-warn" : "b-neutral";
   const arrow = trend === "improving" ? "↑" : trend === "declining" ? "↓" : trend === "mixed" ? "↕" : "→";
-  return <span className={`badge ${cls}`}>{arrow} {trend}{slope !== undefined ? ` (${slope > 0 ? "+" : ""}${slope}/exam)` : ""}</span>;
+  return <span className={`badge ${cls}`}>{arrow} {trend[0].toUpperCase() + trend.slice(1)}{slope !== undefined ? ` (${slope > 0 ? "+" : ""}${slope}/exam)` : ""}</span>;
 }
 export function Kpi({ label, value, hint }: { label: string; value: React.ReactNode; hint?: React.ReactNode }) {
   return (
@@ -38,4 +38,18 @@ export function Delta({ value }: { value: number | null }) {
   if (value === null) return <span className="muted">n/a</span>;
   const c = value > 0 ? "var(--good)" : value < 0 ? "var(--bad)" : "var(--muted)";
   return <span style={{ color: c, fontVariantNumeric: "tabular-nums" }}>{value > 0 ? "+" : ""}{value}</span>;
+}
+
+export function Stats({ items }: { items: { label: string; value: React.ReactNode; hint?: React.ReactNode }[] }) {
+  return (
+    <div className="stats">
+      {items.map((it) => (
+        <div className="stat" key={it.label}>
+          <div className="label">{it.label}</div>
+          <div className="value">{it.value}</div>
+          {it.hint ? <div className="hint">{it.hint}</div> : null}
+        </div>
+      ))}
+    </div>
+  );
 }

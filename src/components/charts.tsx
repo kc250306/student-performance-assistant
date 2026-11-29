@@ -70,8 +70,8 @@ export function TrendChart({ data, series, height = 240, yLabel = "%" }: { data:
   );
 }
 
-export function TopicBarChart({ data }: { data: { topic: string; average: number }[] }) {
-  const rows = data.map((d) => ({ ...d, fill: d.average < 50 ? "var(--st-crit)" : "var(--series-muted)" }));
+export function TopicBarChart({ data }: { data: { topic: string; average: number; weak?: boolean }[] }) {
+  const rows = data.map((d) => ({ ...d, fill: (d.weak ?? d.average < 50) ? "var(--st-crit)" : "var(--series-muted)" }));
   return (
     <ResponsiveContainer width="100%" height={Math.max(150, data.length * 34)}>
       <BarChart data={rows} layout="vertical" margin={{ top: 0, right: 36, left: 0, bottom: 0 }} barCategoryGap="30%">
