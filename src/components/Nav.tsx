@@ -7,7 +7,7 @@ const LINKS = [
   ["/students", "Students"],
   ["/faculty", "Faculty"],
   ["/data", "Data"],
-  ["/methodology", "Methodology"],
+  ["/methodology", "How it works"],
 ] as const;
 
 export default function Nav() {

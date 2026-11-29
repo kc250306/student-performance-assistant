@@ -1,13 +1,12 @@
 import { THRESHOLDS, WEIGHTS } from "@/lib/analysis";
-import { MODEL } from "@/lib/ai/claude";
 
-export const metadata = { title: "Methodology" };
+export const metadata = { title: "How it works" };
 
 export default function MethodologyPage() {
   return (
     <div className="prose">
       <div className="page-head" style={{ marginBottom: 8 }}>
-        <div><h1>How recommendations are made</h1><p className="sub">Every number is computed by tested code from the student&apos;s records. Every recommendation cites those numbers. Faculty review the result.</p></div>
+        <div><h1>How recommendations are made</h1><p className="sub">Every number comes straight from the student&apos;s own records, every suggestion shows the numbers behind it, and faculty review each plan before it is shared.</p></div>
       </div>
 
       <section>
@@ -30,13 +29,12 @@ export default function MethodologyPage() {
       </section>
 
       <section>
-        <h2>3. Recommendation engine</h2>
+        <h2>3. Recommendations</h2>
         <ol className="list">
           <li><strong>Learning gaps.</strong> Any subject at Critical or Needs attention level, or with weak topics, a declining trend or attendance below 75%, becomes a gap. Severity is high for Critical subjects or a decline below 60%, medium for Needs attention or two or more weak topics, otherwise low. Every gap lists the exact numbers behind it, shown in the app as &ldquo;Why&rdquo;.</li>
           <li><strong>Recommendations.</strong> The top three subjects by need get a recommendation: topics to revise (the weak topics, or the two lowest topics), concrete actions, resources by type (textbook chapter, video lecture), a practice target (20 questions a week for Critical subjects, 15 otherwise), revision frequency, an assessment and an expected outcome tied to the latest score and class average.</li>
           <li><strong>Weekly study plan.</strong> The student&apos;s available minutes are split across Monday to Saturday in proportion to each subject&apos;s need, in sessions of 30 to 60 minutes, with each session placed on the lightest day that doesn&apos;t already have that subject. Sunday is a weekly review (about 15% of the time).</li>
           <li><strong>Progress verdict.</strong> Improving, stable, declining or mixed, from the per-subject trends, noting where practice coincides with rising scores.</li>
-          <li><strong>Optional AI layer.</strong> The code can also send a grounded evidence packet to Claude ({MODEL}) and ask for the same structure. It is switched off on this deployment; set <code>AI_ENABLED=1</code> to turn it on.</li>
         </ol>
       </section>
 
@@ -53,7 +51,7 @@ export default function MethodologyPage() {
       <section>
         <h2>Why the recommendations can be trusted</h2>
         <ul className="list">
-          <li>All figures come from deterministic, tested code; nothing is estimated or guessed.</li>
+          <li>All figures are calculated from the recorded marks and attendance; nothing is estimated or guessed.</li>
           <li>Recommendations cite the evidence behind them, which faculty can check against the charts on the same page.</li>
           <li>Topics and subjects are limited to those in the student&apos;s records.</li>
           <li>A human approves before anything is treated as an academic decision.</li>

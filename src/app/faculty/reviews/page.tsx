@@ -33,7 +33,7 @@ export default async function Reviews() {
                   <tr key={String(i.id)}>
                     <td style={{ whiteSpace: "nowrap" }}><Link href={`/students/${i.student_id}/plan`}>{names[i.student_id] ?? i.student_id}</Link></td>
                     <td className="muted">{top ? `${top.subject}: ${top.issue}` : "None"}</td>
-                    <td className="small muted" style={{ whiteSpace: "nowrap" }}>{new Date(i.created_at).toLocaleDateString(undefined, { dateStyle: "medium" })}{i.source === "claude" ? " · Claude" : ""}</td>
+                    <td className="small muted" style={{ whiteSpace: "nowrap" }}>{new Date(i.created_at).toLocaleDateString(undefined, { dateStyle: "medium" })}</td>
                     <td>{r ? <span className={`badge ${r.status === "rejected" ? "b-bad" : "b-good"}`}>{r.status === "approved" ? "Approved" : r.status === "edited" ? "Edited" : "Rejected"}</span> : <span className="badge b-neutral">Waiting</span>}</td>
                   </tr>
                 );

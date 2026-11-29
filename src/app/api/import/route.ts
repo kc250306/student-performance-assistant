@@ -13,7 +13,7 @@ export async function POST(req: Request) {
   if (result.errors.length && !result.students.length) return NextResponse.json({ ...summary, saved: false }, { status: 400 });
 
   const sb = getSupabase();
-  if (!sb) return NextResponse.json({ ...summary, saved: false, note: "Validated only. Connect Supabase to save imported records." });
+  if (!sb) return NextResponse.json({ ...summary, saved: false, note: "The file was checked but not saved." });
 
   const chunk = async (table: string, rows: object[], onConflict: string) => {
     for (let i = 0; i < rows.length; i += 500) {

@@ -25,17 +25,15 @@ export async function POST(req: Request) {
   if (!analysis) return NextResponse.json({ error: "Student not found or has no assessment records." }, { status: 404 });
 
   let source: "claude" | "rules" = "rules";
-  let warning: string | undefined;
   let payload;
   if (engine === "auto" && claudeConfigured()) {
     try {
       payload = await claudeInsights(buildEvidence(analysis), hours, language);
       source = "claude";
     } catch (e) {
-      warning = `AI unavailable, used the rule-based engine instead. ${describeError(e)}`;
+      // Users always get a plan; the reason for the fallback goes to the server log only.
+      console.warn("AI plan failed, using rules:", describeError(e));
     }
-  } else if (engine === "auto") {
-    warning = "AI is not configured (no AI Gateway or Anthropic credentials), so the rule-based engine was used.";
   }
   payload ??= rulesInsights(analysis, hours);
 
@@ -43,5 +41,5 @@ export async function POST(req: Request) {
     student_id: studentId, source, model: source === "claude" ? MODEL : null,
     language: source === "claude" ? language : "English", hours_per_week: hours, payload,
   });
-  return NextResponse.json({ insight, warning });
+  return NextResponse.json({ insight });
 }

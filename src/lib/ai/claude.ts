@@ -131,23 +131,3 @@ export function describeError(e: unknown): string {
   if (e instanceof Anthropic.APIError) return `AI service error (${e.status ?? "network"}): ${e.message}`;
   return e instanceof Error ? e.message : String(e);
 }
-
-/** Small connectivity check for /api/ai-status. Result is cached for 10 minutes so the endpoint cannot burn credit. */
-let statusCache: { at: number; value: { ok: boolean; model: string; detail: string } } | null = null;
-export async function aiStatus() {
-  if (statusCache && Date.now() - statusCache.at < 10 * 60_000) return { ...statusCache.value, cached: true };
-  let value: { ok: boolean; model: string; detail: string };
-  if (!claudeConfigured()) value = { ok: false, model: MODEL, detail: "AI is not configured." };
-  else {
-    try {
-      const client = await getClient();
-      const res = await client.messages.create({ model: MODEL, max_tokens: 300, output_config: { effort: "low" }, messages: [{ role: "user", content: "Reply with the single word: ready" }] });
-      const text = res.content.map((b) => (b.type === "text" ? b.text : "")).join("").trim();
-      value = { ok: true, model: res.model, detail: text.slice(0, 50) };
-    } catch (e) {
-      value = { ok: false, model: MODEL, detail: describeError(e) };
-    }
-  }
-  statusCache = { at: Date.now(), value };
-  return { ...value, cached: false };
-}

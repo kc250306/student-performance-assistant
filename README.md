@@ -31,7 +31,7 @@ Full write-up: the `/methodology` page in the app.
 
 `scripts/generate-data.mjs` creates 50 students with a fixed seed (B.Sc. PCM + Computer Science, semester 3): 4 subjects × 4 topics × 4 internal exams (Aug to Nov 2026), giving 800 exam records, 3,200 topic scores, topic progress and practice activity. Profiles: high performers (8), average (10), need support (7), low attendance (6), improving (7), declining (6), mixed strengths (6).
 
-Outputs: `src/data/dataset.json` (bundled fallback), `supabase/seed.sql`, `data/students.csv` (also served at `/students.csv`).
+Outputs: `src/data/dataset.json` (bundled fallback), `supabase/seed.sql`, `data/students.csv` (import template). The Data page exports current records from `/api/export`.
 
 ## Run locally
 

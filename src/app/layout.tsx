@@ -25,8 +25,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="container">{children}</main>
         <footer className="footer">
           <div className="footer-inner">
-            <span>B.Sc. (PCM + Computer Science), semester 3 · sample of 50 students</span>
-            <span><Link href="/methodology" style={{ color: "inherit" }}>How recommendations are made</Link> · <Link href="/data" style={{ color: "inherit" }}>Data</Link></span>
+            <span>B.Sc. (PCM + Computer Science) · Semester 3</span>
+            <span><Link href="/methodology" style={{ color: "inherit" }}>How it works</Link> · <Link href="/data" style={{ color: "inherit" }}>Data</Link></span>
           </div>
         </footer>
       </body>

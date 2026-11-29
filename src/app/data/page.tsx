@@ -12,26 +12,27 @@ export default async function DataPage() {
   const ds = await getDataset();
   const subjects = [...new Set(ds.assessments.map((a) => a.subject))];
   const exams = [...new Set(ds.assessments.map((a) => `${a.exam} (${a.assessment_date})`))];
-  const sample = ds.assessments.slice(0, 8);
+  const sample = [...ds.assessments].sort((a, b) => b.assessment_date.localeCompare(a.assessment_date) || a.student_id.localeCompare(b.student_id)).slice(0, 8);
+  const lastExam = sample[0]?.assessment_date;
   return (
     <>
       <div className="page-head">
-        <div><h1>Data</h1><p className="sub">The records behind every chart and plan. Import new exam results or download the sample set.</p></div>
-        <a className="btn" href="/students.csv" download>Download CSV</a>
+        <div><h1>Data</h1><p className="sub">The records behind every chart and plan. Import new exam results or export everything as a spreadsheet.</p></div>
+        <a className="btn" href="/api/export" download>Export CSV</a>
       </div>
 
       <Stats items={[
-        { label: "Stored in", value: ds.source === "supabase" ? "Supabase" : "Sample file" },
         { label: "Students", value: ds.students.length },
-        { label: "Exam records", value: ds.assessments.length, hint: `${subjects.length} subjects × ${exams.length} exams` },
-        { label: "Topic scores", value: ds.topicScores.length, hint: `${ds.topicProgress.length} topic progress rows` },
+        { label: "Exam records", value: ds.assessments.length.toLocaleString("en-IN"), hint: `${subjects.length} subjects × ${exams.length} exams` },
+        { label: "Topic scores", value: ds.topicScores.length.toLocaleString("en-IN") },
+        { label: "Last exam", value: lastExam ? new Date(lastExam).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "None", hint: lastExam ? new Date(lastExam).getFullYear() : undefined },
       ]} />
 
       <div className="grid g2 block" style={{ marginTop: 36 }}>
         <div className="card">
           <h2>Import exam results</h2>
           <p className="small muted">Upload a CSV with one row per student, subject, exam and topic. Rows that match an existing record update it, so a newer exam adds to the history.</p>
-          <ImportForm supabase={supabaseConfigured()} />
+          <ImportForm canSave={supabaseConfigured()} />
           <details className="more-info">
             <summary>Column format</summary>
             <p className="small" style={{ marginTop: 10 }}><code>{CSV_HEADER.join(", ")}</code></p>
@@ -47,12 +48,12 @@ export default async function DataPage() {
             <li>Attendance per subject at each exam date</li>
             <li>Topics completed or pending, and practice attempts with scores</li>
           </ul>
-          <p className="small muted" style={{ marginTop: 12, marginBottom: 0 }}>Exams: {exams.join(", ")}. The 50 sample students include high performers, average students, students who need support, low attendance, improving, declining and mixed strengths.</p>
+          <p className="small muted" style={{ marginTop: 12, marginBottom: 0 }}>Exams: {exams.join(", ")}.</p>
         </div>
       </div>
 
       <div className="block">
-        <div className="block-head"><h2>A few exam records</h2><span className="small muted">First {sample.length} of {ds.assessments.length}</span></div>
+        <div className="block-head"><h2>Latest exam records</h2><span className="small muted">{sample.length} of {ds.assessments.length}</span></div>
         <div className="card">
           <div className="table-wrap">
             <table>

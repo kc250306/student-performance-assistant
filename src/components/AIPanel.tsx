@@ -12,7 +12,7 @@ export default function AIPanel({ studentId, initial, initialReviews, aiEnabled 
   const [reviews, setReviews] = useState<ReviewRecord[]>(initialReviews);
   const [hours, setHours] = useState(initial?.hours_per_week ?? 8);
   const [language, setLanguage] = useState(initial?.language ?? "English");
-  const [engine, setEngine] = useState<"auto" | "rules">(aiEnabled ? "auto" : "rules");
+  const engine = aiEnabled ? "auto" : "rules";
   const [loading, setLoading] = useState(false);
   const [warning, setWarning] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -47,13 +47,7 @@ export default function AIPanel({ studentId, initial, initialReviews, aiEnabled 
       {aiEnabled ? (
         <>
           <label className="field">Language
-            <select value={language} onChange={(e) => setLanguage(e.target.value)} disabled={engine === "rules"}>{LANGUAGES.map((l) => <option key={l}>{l}</option>)}</select>
-          </label>
-          <label className="field">Engine
-            <select value={engine} onChange={(e) => setEngine(e.target.value as "auto" | "rules")}>
-              <option value="auto">Claude</option>
-              <option value="rules">Rule-based</option>
-            </select>
+            <select value={language} onChange={(e) => setLanguage(e.target.value)}>{LANGUAGES.map((l) => <option key={l}>{l}</option>)}</select>
           </label>
         </>
       ) : null}
@@ -81,7 +75,7 @@ export default function AIPanel({ studentId, initial, initialReviews, aiEnabled 
       <div className="block-head" style={{ alignItems: "flex-end", marginBottom: 20 }}>
         <div>
           <p className="small muted" style={{ margin: 0 }}>
-            {insight!.source === "claude" ? `Written by Claude (${insight!.model})` : "Rule-based plan"} · {new Date(insight!.created_at).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })} · {insight!.hours_per_week} h a week
+            Plan made {new Date(insight!.created_at).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })} · {insight!.hours_per_week} h a week
           </p>
         </div>
         {controls}
@@ -155,7 +149,7 @@ export default function AIPanel({ studentId, initial, initialReviews, aiEnabled 
           <div>
             <p><TrendBadge trend={p.progressVerdict.status} /></p>
             <p>{p.progressVerdict.explanation}</p>
-            {p.dataCaveats.length ? <p className="small muted" style={{ margin: "14px 0 0" }}>{p.dataCaveats.join(" ")}</p> : null}
+            {p.dataCaveats.filter((c) => !/rule-based|engine/i.test(c)).length ? <p className="small muted" style={{ margin: "14px 0 0" }}>{p.dataCaveats.filter((c) => !/rule-based|engine/i.test(c)).join(" ")}</p> : null}
           </div>
         )}
       </div>

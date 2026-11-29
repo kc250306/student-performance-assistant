@@ -1,4 +1,4 @@
-// CSV import in the same flat layout as /students.csv (one row per student x subject x exam x topic).
+// CSV import and export layout (one row per student x subject x exam x topic).
 export const CSV_HEADER = ["student_id", "student_name", "course", "semester", "subject", "exam", "internal_marks", "assignment_marks", "attendance_pct", "topic_name", "topic_score", "assessment_date"] as const;
 
 export function parseCsv(text: string): string[][] {

@@ -1,5 +1,5 @@
 // Deterministic generator for the 50-student sample dataset.
-// Outputs: src/data/dataset.json, supabase/seed.sql, data/students.csv
+// Outputs: src/data/dataset.json, supabase/seed.sql, data/students.csv (import template)
 import fs from "node:fs";
 import path from "node:path";
 
@@ -112,7 +112,6 @@ for (const t of topicScores) {
   const s = sMap[t.student_id], a = aMap.get(`${t.student_id}|${t.subject}|${t.exam}`);
   lines.push([s.id, `"${s.name}"`, `"${s.course}"`, s.semester, `"${t.subject}"`, `"${t.exam}"`, a.internal_marks, a.assignment_marks, a.attendance_pct, `"${t.topic}"`, t.score, t.assessment_date].join(","));
 }
-fs.mkdirSync(path.join(root, "data"), { recursive: true }); fs.mkdirSync(path.join(root, "public"), { recursive: true });
+fs.mkdirSync(path.join(root, "data"), { recursive: true });
 fs.writeFileSync(path.join(root, "data/students.csv"), lines.join("\n") + "\n");
-fs.writeFileSync(path.join(root, "public/students.csv"), lines.join("\n") + "\n");
 console.log({ students: students.length, assessments: assessments.length, topicScores: topicScores.length, topicProgress: topicProgress.length, studyActivity: studyActivity.length });
